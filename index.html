@@ -1,5 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Katú Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -266,6 +268,29 @@ footer { color: var(--muted); font-size: 13px; padding-block: 24px; border-top: 
 .ch-acoes .btn.primary:disabled { opacity: .6; cursor: wait; }
 .ch-acoes .btn-wa { justify-content: center; padding: 12px; font-size: 15px; }
 @media (max-width: 760px) { .ch { grid-template-columns: 1fr; } .ch-palco { position: static; } .tab { padding: 7px 11px; } }
+@media (prefers-reduced-motion: reduce) { .stack i, .card, .thumb img { transition: none; } .card:hover, .thumb:hover img { transform: none; } }
+
+/* ---------- Monte seu chaveiro ---------- */
+.tabs { max-width: 100%; overflow-x: auto; }
+.tab { white-space: nowrap; }
+.t-curto { display: none; }
+@media (max-width: 420px) { .t-longo { display: none; } .t-curto { display: inline; } }
+.ch { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.ch-palco {
+  background: var(--bed); border: 1.5px solid var(--ink); border-radius: var(--r);
+  box-shadow: 4px 4px 0 var(--shadow); padding: 18px; min-width: 0;
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 80px);
+}
+.ch-palco svg { width: 100%; height: auto; max-height: 62vh; display: block; }
+.ch-medidas { text-align: center; color: var(--muted); font-family: var(--f-mono); font-size: 13px; margin: 10px 0 0; }
+.ch-form { display: grid; gap: 16px; }
+.ch-cheio { grid-column: 1 / -1; }
+.inp input.txt { font-family: var(--f-body); padding-right: 10px; font-size: 15px; }
+.ch-acoes { display: grid; gap: 10px; }
+.ch-acoes .btn.primary { padding: 12px; font-size: 15px; }
+.ch-acoes .btn.primary:disabled { opacity: .6; cursor: wait; }
+.ch-acoes .btn-wa { justify-content: center; padding: 12px; font-size: 15px; }
+@media (max-width: 760px) { .ch { grid-template-columns: 1fr; } .ch-palco { position: static; } .tab { padding: 7px 11px; } }
 /* ---------- Novidades: tema, sociais, ordenação, galeria, orçamento ---------- */
 /* Transição suave ao trocar claro/escuro */
 body, header, .card, .btn, .btn-wa, .chip, .tab, dialog, .result, fieldset, input, select, textarea, .notice, .opcao, .kpi, .copy-area {
@@ -362,6 +387,7 @@ footer .social { margin-top: 12px; }
     <nav class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-catalogo" data-view="catalogo" aria-selected="true">Catálogo</button>
       <button class="tab" role="tab" id="tab-calculadora" data-view="calculadora" aria-selected="false">Calculadora</button>
+      <button class="tab" role="tab" id="tab-chaveiro" data-view="chaveiro" aria-selected="false"><span class="t-longo">Monte seu chaveiro</span><span class="t-curto">Chaveiro</span></button>
       <button class="tab" role="tab" id="tab-chaveiro" data-view="chaveiro" aria-selected="false"><span class="t-longo">Monte seu chaveiro</span><span class="t-curto">Chaveiro</span></button>
       <button class="tab" role="tab" id="tab-orcamento" data-view="orcamento" aria-selected="false">Orçamento</button>
       <button class="tab" role="tab" id="tab-gratuitos" data-view="gratuitos" aria-selected="false">Gratuitos</button>
@@ -474,6 +500,47 @@ footer .social { margin-top: 12px; }
         </div>
         <textarea class="copy-area" id="copiaManual" rows="7" readonly hidden aria-label="Orçamento para copiar"></textarea>
       </aside>
+    </div>
+  </section>
+
+  <!-- ================= MONTE SEU CHAVEIRO ================= -->
+  <section id="view-chaveiro" hidden>
+    <div class="intro">
+      <h1>Monte seu chaveiro</h1>
+      <p>Digite o nome, escolha a cor e baixe o arquivo .3mf pronto para imprimir. Base branca, letras coloridas, capelo preto e furo para a argola de metal.</p>
+    </div>
+
+    <div class="ch">
+      <div class="ch-palco">
+        <svg id="ch-preview" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prévia do chaveiro"></svg>
+        <p class="ch-medidas" id="ch-medidas">Carregando…</p>
+      </div>
+
+      <form class="ch-form" id="ch-form" autocomplete="off">
+        <fieldset>
+          <legend>Texto</legend>
+          <div class="field ch-cheio"><label for="ch-nome">Nome</label><div class="inp"><input id="ch-nome" class="txt" value="João Victor" maxlength="22"></div></div>
+          <div class="field"><label for="ch-topo">Texto de cima</label><div class="inp"><input id="ch-topo" class="txt" value="ABC" maxlength="6"></div></div>
+          <div class="field"><label for="ch-ano">Ano</label><div class="inp"><input id="ch-ano" class="txt" value="2026" maxlength="6"></div></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Impressão</legend>
+          <div class="field"><label for="ch-largura">Largura</label><div class="inp"><input id="ch-largura" type="number" min="40" max="150" step="1" value="70"><span class="u">mm</span></div></div>
+          <div class="field ch-cheio">
+            <span class="label">Cor das letras</span>
+            <div class="swatches" id="ch-cores"></div>
+            <span class="hint-s" id="ch-cor-nome"></span>
+          </div>
+        </fieldset>
+
+        <div class="ch-acoes">
+          <button class="btn primary" id="ch-baixar" type="submit">Baixar .3mf</button>
+          <a class="btn-wa" id="ch-wa" href="#" target="_blank" rel="noopener">Encomendar impresso</a>
+          <p class="nota" id="ch-aviso" hidden>O download do .3mf funciona no site publicado (GitHub Pages). Aqui na prévia do Claude ele é bloqueado.</p>
+          <p class="hint-s">O arquivo tem 4 partes: Base (branco), Letras (cor), Capelo e Capelo topo (preto). No fatiador, escolha o filamento de cada parte.</p>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -798,13 +865,16 @@ function linkWhats(modelo, cor, opcao) {
 }
 
 /* ---------------- Abas ---------------- */
+const ABAS = ["catalogo", "calculadora", "chaveiro"];
 const ABAS = ["catalogo", "calculadora", "chaveiro", "orcamento", "gratuitos", "clientes"];
 function abrirAba(nome) {
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.view === nome));
   ABAS.forEach(a => $("#view-" + a).hidden = a !== nome);
+  ABAS.forEach(a => $("#view-" + a).hidden = a !== nome);
   try { history.replaceState(null, "", "#" + nome); } catch (e) {}
 }
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => abrirAba(t.dataset.view));
+abrirAba(ABAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "catalogo");
 abrirAba(ABAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "catalogo");
 
 /* ---------------- Modo escuro ---------------- */
@@ -1163,6 +1233,317 @@ try {
 } catch (e) {}
 calcular();
 </script>
+
+
+<!-- ================= MONTE SEU CHAVEIRO ================= -->
+<script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/earcut@2.2.4/dist/earcut.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+(() => {
+/* ---------- Configuração do chaveiro ---------- */
+const ALTURA_BASE   = 3.0;  // mm - espessura da base branca
+const ALTURA_LETRAS = 1.2;  // mm - relevo das letras
+const ALTURA_CAPELO = 1.8;  // mm - relevo do topo do capelo
+const BORDA         = 26;   // largura da borda branca (unidades do desenho)
+const FONTES = { nome: "fontes/AlfaSlabOne-Regular.ttf", topo: "fontes/LilitaOne-Regular.ttf" };
+
+// Cores das letras: usa as cores de filamento da loja (menos branco e preto)
+const CORES_LETRA = CORES.filter(c => c.nome !== "Branco" && c.nome !== "Preto");
+let corAtual = CORES_LETRA.find(c => c.nome === "Verde") || CORES_LETRA[0];
+let fonteNome, fonteTopo, pecasAtuais = null;
+
+const el = id => document.getElementById(id);
+const valor = id => el(id).value.trim();
+
+/* ---------- Geometria 2D (Clipper) ---------- */
+const C = ClipperLib;
+const SC = 100; // o Clipper trabalha com inteiros
+
+const pt = (x, y) => ({ X: Math.round(x * SC), Y: Math.round(y * SC) });
+const poli = pts => [pts.map(([x, y]) => pt(x, y))];
+const circulo = (cx, cy, r, n = 48) =>
+  [Array.from({ length: n }, (_, i) => pt(cx + r * Math.cos(2 * Math.PI * i / n), cy + r * Math.sin(2 * Math.PI * i / n)))];
+
+function operacao(tipo, a, b) {
+  const c = new C.Clipper();
+  c.AddPaths(a, C.PolyType.ptSubject, true);
+  if (b) c.AddPaths(b, C.PolyType.ptClip, true);
+  const out = new C.Paths();
+  c.Execute(tipo, out, C.PolyFillType.pftNonZero, C.PolyFillType.pftNonZero);
+  return out;
+}
+const uniao = (...lista) => operacao(C.ClipType.ctUnion, [].concat(...lista));
+const menos = (a, b) => operacao(C.ClipType.ctDifference, a, b);
+
+// Aumenta a forma (ou dá espessura a uma linha) com cantos arredondados
+function engordar(paths, d, linhaAberta) {
+  const o = new C.ClipperOffset(2, 0.25 * SC);
+  o.AddPaths(paths, C.JoinType.jtRound, linhaAberta ? C.EndType.etOpenRound : C.EndType.etClosedPolygon);
+  const out = new C.Paths();
+  o.Execute(out, d * SC);
+  return out;
+}
+
+// Contorno do texto (opentype) -> polígonos
+function textoParaPoligonos(path) {
+  const polys = []; let atual = []; let x = 0, y = 0;
+  const add = (px, py) => atual.push(pt(px, py));
+  for (const c of path.commands) {
+    if (c.type === 'M') { if (atual.length > 2) polys.push(atual); atual = []; add(c.x, c.y); }
+    else if (c.type === 'L') add(c.x, c.y);
+    else if (c.type === 'Q') {
+      for (let i = 1; i <= 8; i++) { const t = i / 8, a = (1 - t) ** 2, b = 2 * (1 - t) * t, d = t * t;
+        add(a * x + b * c.x1 + d * c.x, a * y + b * c.y1 + d * c.y); }
+    } else if (c.type === 'C') {
+      for (let i = 1; i <= 10; i++) { const t = i / 10, a = (1 - t) ** 3, b = 3 * (1 - t) ** 2 * t, d = 3 * (1 - t) * t * t, e = t ** 3;
+        add(a * x + b * c.x1 + d * c.x2 + e * c.x, a * y + b * c.y1 + d * c.y2 + e * c.y); }
+    } else if (c.type === 'Z') { if (atual.length > 2) polys.push(atual); atual = []; }
+    if (c.x !== undefined) { x = c.x; y = c.y; }
+  }
+  if (atual.length > 2) polys.push(atual);
+  return polys;
+}
+
+// Texto centralizado em cx que cabe em larguraMax
+function texto(fonte, str, tamanho, larguraMax, cx, baseline) {
+  let bb = fonte.getPath(str, 0, 0, tamanho).getBoundingBox();
+  if (bb.x2 - bb.x1 > larguraMax) tamanho *= larguraMax / (bb.x2 - bb.x1);
+  bb = fonte.getPath(str, 0, 0, tamanho).getBoundingBox();
+  const path = fonte.getPath(str, cx - (bb.x1 + bb.x2) / 2, baseline, tamanho);
+  return { polys: textoParaPoligonos(path), bb: path.getBoundingBox(), tamanho };
+}
+
+/* ---------- Monta as peças ---------- */
+function gerarPecas(nome, topo, ano) {
+  const CX = 500;
+  const A = texto(fonteTopo, topo || 'ABC', 300, 640, CX, 400);
+  const k = A.tamanho / 300; // escala do capelo e do furo
+  const N = texto(fonteNome, nome || 'Nome', 120, 780, CX, 540);
+
+  // Ano dentro da "pílula"
+  let pilula = [], numeros = [];
+  const pilulaY = Math.max(622, N.bb.y2 + 52);
+  if (ano) {
+    const Y = texto(fonteTopo, ano, 58, 600, CX, 0);
+    const dy = pilulaY - (Y.bb.y1 + Y.bb.y2) / 2;
+    numeros = Y.polys.map(p => p.map(q => ({ X: q.X, Y: q.Y + Math.round(dy * SC) })));
+    const meia = (Y.bb.x2 - Y.bb.x1) / 2 + 50 - 39;
+    pilula = engordar([[pt(CX - meia, pilulaY), pt(CX + meia, pilulaY)]], 39, true);
+  }
+
+  // Capelo: desenhado em coordenadas locais e posicionado sobre a primeira letra
+  const ox = A.bb.x1 + 30 * k, oy = A.bb.y1 + 5 * k;
+  const T = ([x, y]) => [ox + k * x, oy + k * y];
+  const curva = (p0, c, p1, n = 10) => Array.from({ length: n }, (_, i) => {
+    const t = (i + 1) / n; return [0, 1].map(j => (1 - t) ** 2 * p0[j] + 2 * (1 - t) * t * c[j] + t * t * p1[j]);
+  });
+  const placa  = poli([[-95, -45], [85, -115], [235, -55], [55, 15]].map(T));
+  const faixa  = poli([[-15, -10], [165, -62], [172, 10], ...curva([172, 10], [95, 48], [-8, 55])].map(T));
+  const cordao = engordar([[[70, -50], ...curva([70, -50], [-10, -80], [-60, -30]), [-60, 58]].map(T).map(([x, y]) => pt(x, y))], 8 * k, true);
+  const pingente = uniao(circulo(...T([-60, 58]), 14 * k), poli([[-74, 62], [-46, 62], [-30, 128], [-90, 128]].map(T)));
+
+  // Aba com o furo para a argola de metal
+  const hx = A.bb.x1 + (A.bb.x2 - A.bb.x1) * 0.6, hy = A.bb.y1 - 75 * k;
+  const aba  = circulo(hx, hy, 58 * k);
+  const furo = circulo(hx, hy, 27 * k);
+  const ponte = poli([[hx - 40 * k, hy], [hx + 40 * k, hy], [hx + 40 * k, A.bb.y1 + 40], [hx - 40 * k, A.bb.y1 + 40]]);
+
+  // Retângulo que une as duas linhas de texto na base
+  const w = Math.min(A.bb.x2 - A.bb.x1, N.bb.x2 - N.bb.x1) / 2;
+  const cola = poli([[CX - w, 330], [CX + w, 330], [CX + w, 540], [CX - w, 540]]);
+
+  // Peças finais, sem sobreposição entre elas
+  const capeloTopo = menos(placa, cordao);
+  const capelo     = menos(faixa, uniao(placa, cordao));
+  let letras = uniao(A.polys, N.polys, menos(pilula, numeros));
+  letras = menos(letras, uniao(placa, faixa));
+  letras = menos(uniao(letras, cordao, pingente), engordar(furo, 3));
+
+  const tudo = uniao(A.polys, N.polys, pilula, placa, faixa, cordao, pingente, aba, ponte, cola);
+  const base = menos(engordar(tudo, BORDA), furo);
+
+  return { base, letras, capelo, capeloTopo };
+}
+
+/* ---------- Malha 3D ---------- */
+function area(r) { let s = 0; for (let i = 0; i < r.length; i++) { const [x1, y1] = r[i], [x2, y2] = r[(i + 1) % r.length]; s += x1 * y2 - x2 * y1; } return s / 2; }
+
+function paraExPoligonos(paths) {
+  const c = new C.Clipper();
+  c.AddPaths(paths, C.PolyType.ptSubject, true);
+  const arvore = new C.PolyTree();
+  c.Execute(C.ClipType.ctUnion, arvore, C.PolyFillType.pftNonZero, C.PolyFillType.pftNonZero);
+  return C.JS.PolyTreeToExPolygons(arvore);
+}
+
+// Extruda os polígonos entre z0 e z1 (mm). "mm" converte um ponto do desenho para mm.
+function extrudar(paths, z0, z1, mm) {
+  const V = [], F = [];
+  for (const ex of paraExPoligonos(paths)) {
+    const limpar = r => C.Clipper.CleanPolygon(r, 0.05 * SC).map(mm);
+    const externo = limpar(ex.outer);
+    if (externo.length < 3 || Math.abs(area(externo)) < 0.05) continue; // ignora pedaços minúsculos
+    const aneis = [externo, ...ex.holes.map(limpar).filter(r => r.length >= 3)];
+    aneis.forEach((r, i) => { if ((i === 0) !== (area(r) > 0)) r.reverse(); }); // contorno anti-horário, furos horário
+
+    const plano = [], furos = []; let n = 0;
+    aneis.forEach((r, i) => { if (i) furos.push(n); r.forEach(([x, y]) => plano.push(x, y)); n += r.length; });
+    const ini = V.length;
+    aneis.forEach(r => r.forEach(([x, y]) => V.push([x, y, z0]))); // vértices de baixo
+    aneis.forEach(r => r.forEach(([x, y]) => V.push([x, y, z1]))); // vértices de cima
+
+    const tri = earcut(plano, furos, 2);
+    for (let i = 0; i < tri.length; i += 3) {
+      let [a, b, c] = [tri[i], tri[i + 1], tri[i + 2]];
+      const cr = (plano[2*b] - plano[2*a]) * (plano[2*c+1] - plano[2*a+1]) - (plano[2*b+1] - plano[2*a+1]) * (plano[2*c] - plano[2*a]);
+      if (cr < 0) [b, c] = [c, b];
+      F.push([ini + n + a, ini + n + b, ini + n + c]); // tampa de cima
+      F.push([ini + a, ini + c, ini + b]);             // tampa de baixo
+    }
+    let off = 0;
+    for (const r of aneis) { // paredes laterais
+      for (let j = 0; j < r.length; j++) {
+        const a = ini + off + j, b = ini + off + (j + 1) % r.length;
+        F.push([a, b, b + n], [a, b + n, a + n]);
+      }
+      off += r.length;
+    }
+  }
+  return { V, F };
+}
+
+function limites(paths) {
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const r of paths) for (const p of r) {
+    minX = Math.min(minX, p.X / SC); maxX = Math.max(maxX, p.X / SC);
+    minY = Math.min(minY, p.Y / SC); maxY = Math.max(maxY, p.Y / SC);
+  }
+  return { minX, minY, maxX, maxY };
+}
+
+/* ---------- Arquivo 3MF ---------- */
+async function gerar3mf(pecas, larguraMm, corHex) {
+  const b = limites(pecas.base);
+  const s = larguraMm / (b.maxX - b.minX);
+  const mm = p => [(p.X / SC - b.minX) * s, (b.maxY - p.Y / SC) * s]; // inverte o Y (no SVG ele cresce para baixo)
+
+  const partes = [
+    { nome: 'Base',        mat: 0, malha: extrudar(pecas.base, 0, ALTURA_BASE, mm) },
+    { nome: 'Letras',      mat: 1, malha: extrudar(pecas.letras, ALTURA_BASE, ALTURA_BASE + ALTURA_LETRAS, mm) },
+    { nome: 'Capelo',      mat: 2, malha: extrudar(pecas.capelo, ALTURA_BASE, ALTURA_BASE + ALTURA_LETRAS, mm) },
+    { nome: 'Capelo topo', mat: 2, malha: extrudar(pecas.capeloTopo, ALTURA_BASE, ALTURA_BASE + ALTURA_CAPELO, mm) },
+  ];
+
+  let objetos = '', componentes = '';
+  partes.forEach((p, i) => {
+    const id = i + 2;
+    const v = p.malha.V.map(([x, y, z]) => `<vertex x="${x.toFixed(3)}" y="${y.toFixed(3)}" z="${z.toFixed(3)}"/>`).join('');
+    const t = p.malha.F.map(([a, b, c]) => `<triangle v1="${a}" v2="${b}" v3="${c}"/>`).join('');
+    objetos += `<object id="${id}" type="model" name="${p.nome}" pid="1" pindex="${p.mat}"><mesh><vertices>${v}</vertices><triangles>${t}</triangles></mesh></object>\n`;
+    componentes += `<component objectid="${id}"/>`;
+  });
+
+  const modelo = `<?xml version="1.0" encoding="UTF-8"?>
+<model unit="millimeter" xml:lang="pt-BR" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">
+<resources>
+<basematerials id="1"><base name="Branco" displaycolor="#FFFFFF"/><base name="Cor" displaycolor="${corHex.toUpperCase()}"/><base name="Preto" displaycolor="#111111"/></basematerials>
+${objetos}<object id="6" type="model" name="Chaveiro"><components>${componentes}</components></object>
+</resources>
+<build><item objectid="6"/></build>
+</model>`;
+
+  const semPasta = { createFolders: false };
+  const zip = new JSZip();
+  zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>`, semPasta);
+  zip.file('_rels/.rels', `<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>`, semPasta);
+  zip.file('3D/3dmodel.model', modelo, semPasta);
+  return zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'model/3mf' });
+}
+
+/* ---------- Prévia e tela ---------- */
+const caminho = paths => paths.map(r => 'M' + r.map(p => `${p.X / SC} ${p.Y / SC}`).join('L') + 'Z').join('');
+const largura = () => Math.min(150, Math.max(40, +valor('ch-largura') || 70));
+
+function atualizarWhats() {
+  const msg = `Olá! Montei um chaveiro no site da ${NOME_LOJA} e quero encomendar impresso:\n\n` +
+    `Nome: ${valor('ch-nome')}\nTexto de cima: ${valor('ch-topo')}\nAno: ${valor('ch-ano')}\n` +
+    `Cor das letras: ${corAtual.nome}\nLargura: ${largura()} mm`;
+  el('ch-wa').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
+
+function atualizar() {
+  atualizarWhats();
+  if (!fonteNome) return;
+  pecasAtuais = gerarPecas(valor('ch-nome'), valor('ch-topo'), valor('ch-ano'));
+  const p = pecasAtuais;
+  const b = limites(p.base), m = 30;
+  const svg = el('ch-preview');
+  svg.setAttribute('viewBox', `${b.minX - m} ${b.minY - m} ${b.maxX - b.minX + 2 * m} ${b.maxY - b.minY + 2 * m + 10}`);
+  svg.innerHTML = `
+    <g fill-rule="evenodd">
+      <path d="${caminho(p.base)}" fill="#1e1712" opacity=".85" transform="translate(5 9)"/>
+      <path d="${caminho(p.base)}" fill="#fdfbf6" stroke="#1e1712" stroke-width="3"/>
+      <path d="${caminho(p.letras)}" fill="#000" opacity=".3" transform="translate(0 6)"/>
+      <path d="${caminho(p.letras)}" fill="${corAtual.hex}"/>
+      <path d="${caminho(p.capelo)}" fill="#1b1b1b"/>
+      <path d="${caminho(p.capeloTopo)}" fill="#000" opacity=".4" transform="translate(0 5)"/>
+      <path d="${caminho(p.capeloTopo)}" fill="#2c2c2c"/>
+    </g>`;
+  const alt = largura() * (b.maxY - b.minY) / (b.maxX - b.minX);
+  el('ch-medidas').textContent = `${largura()} × ${alt.toFixed(0)} × ${(ALTURA_BASE + ALTURA_CAPELO).toFixed(1)} mm`;
+}
+
+// Bolinhas de cor
+el('ch-cores').innerHTML = CORES_LETRA.map(c =>
+  `<button class="sw" type="button" data-cor="${c.nome}" style="background:${c.hex}" aria-label="${c.nome}" title="${c.nome}"></button>`).join('');
+function marcarCor() {
+  el('ch-cores').querySelectorAll('.sw').forEach(s => s.setAttribute('aria-pressed', s.dataset.cor === corAtual.nome));
+  el('ch-cor-nome').textContent = corAtual.nome;
+}
+el('ch-cores').onclick = e => {
+  const s = e.target.closest('.sw'); if (!s) return;
+  corAtual = CORES_LETRA.find(c => c.nome === s.dataset.cor);
+  marcarCor(); atualizar();
+};
+marcarCor();
+
+let espera;
+el('ch-form').addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(atualizar, 120); });
+
+el('ch-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!pecasAtuais) return;
+  const botao = el('ch-baixar');
+  botao.disabled = true; botao.textContent = 'Gerando…';
+  try {
+    atualizar();
+    const blob = await gerar3mf(pecasAtuais, largura(), corAtual.hex);
+    const nome = (valor('ch-nome') || 'chaveiro').normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `chaveiro-${nome}.3mf`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } finally {
+    botao.disabled = false; botao.textContent = 'Baixar .3mf';
+  }
+});
+
+// Dentro da prévia do Claude o download é bloqueado: avisa
+el('ch-aviso').hidden = !window.claude;
+
+// Carrega as fontes (arquivos na pasta fontes/) e desenha
+atualizarWhats();
+Promise.all([FONTES.nome, FONTES.topo].map(f => fetch(f).then(r => { if (!r.ok) throw r; return r.arrayBuffer(); })))
+  .then(([n, t]) => { fonteNome = opentype.parse(n); fonteTopo = opentype.parse(t); atualizar(); })
+  .catch(() => { el('ch-medidas').textContent = 'Não foi possível carregar as fontes. Confira se a pasta fontes/ está junto do index.html.'; });
+})();
+</script>
+
+</body></html>
 
 
 <!-- ================= MONTE SEU CHAVEIRO ================= -->
