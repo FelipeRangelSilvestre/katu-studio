@@ -1,10 +1,6 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Katú Studio: arquivos e peças para impressão 3D. Compre pelo WhatsApp.">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Katú Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 
@@ -51,8 +47,6 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; }
-img { max-width: 100%; }
 [hidden] { display: none !important; }
 body {
   background: var(--bg); color: var(--ink);
@@ -250,18 +244,133 @@ footer { color: var(--muted); font-size: 13px; padding-block: 24px; border-top: 
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 13H14V1H4V9H10V5' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='M14 13H28' stroke='black' stroke-width='2'/%3E%3C/svg%3E") repeat-x left center / 28px 14px;
 }
 @media (max-width: 760px) { .capa img { box-shadow: 4px 4px 0 var(--shadow); border-radius: 12px; } }
-@media (prefers-reduced-motion: reduce) { .stack i, .card, .thumb img { transition: none; } .card:hover, .thumb:hover img { transform: none; } }
+
+/* ---------- Monte seu chaveiro ---------- */
+.tabs { max-width: 100%; overflow-x: auto; }
+.tab { white-space: nowrap; }
+.t-curto { display: none; }
+@media (max-width: 420px) { .t-longo { display: none; } .t-curto { display: inline; } }
+.ch { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.ch-palco {
+  background: var(--bed); border: 1.5px solid var(--ink); border-radius: var(--r);
+  box-shadow: 4px 4px 0 var(--shadow); padding: 18px; min-width: 0;
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 80px);
+}
+.ch-palco svg { width: 100%; height: auto; max-height: 62vh; display: block; }
+.ch-medidas { text-align: center; color: var(--muted); font-family: var(--f-mono); font-size: 13px; margin: 10px 0 0; }
+.ch-form { display: grid; gap: 16px; }
+.ch-cheio { grid-column: 1 / -1; }
+.inp input.txt { font-family: var(--f-body); padding-right: 10px; font-size: 15px; }
+.ch-acoes { display: grid; gap: 10px; }
+.ch-acoes .btn.primary { padding: 12px; font-size: 15px; }
+.ch-acoes .btn.primary:disabled { opacity: .6; cursor: wait; }
+.ch-acoes .btn-wa { justify-content: center; padding: 12px; font-size: 15px; }
+@media (max-width: 760px) { .ch { grid-template-columns: 1fr; } .ch-palco { position: static; } .tab { padding: 7px 11px; } }
+/* ---------- Novidades: tema, sociais, ordenação, galeria, orçamento ---------- */
+/* Transição suave ao trocar claro/escuro */
+body, header, .card, .btn, .btn-wa, .chip, .tab, dialog, .result, fieldset, input, select, textarea, .notice, .opcao, .kpi, .copy-area {
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+/* Entrada dos cartões (também dispara de novo ao trocar a ordenação) */
+@keyframes subir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+.grid.animar .card { animation: subir .45s ease both; animation-delay: calc(var(--i, 0) * 45ms); }
+main section:not([hidden]) { animation: aparecer .3s ease both; }
+.data-post { font-family: var(--f-mono); font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+
+/* Ações no topo: redes sociais + modo escuro */
+.acoes-topo { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.social { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn-social {
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font-weight: 600; font-size: 13px; padding: 7px 12px; border-radius: 999px;
+}
+.btn-social:hover { border-color: var(--ink); }
+.btn-social svg { width: 16px; height: 16px; flex: none; }
+.btn-social .nota-musical { font-size: 15px; line-height: 1; }
+.btn-tema {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); cursor: pointer; font-size: 18px; line-height: 1;
+}
+.btn-tema:hover { border-color: var(--ink); }
+
+/* Ordenação do catálogo */
+.ordenar {
+  padding: 9px 12px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); font-weight: 600; font-size: 14px; cursor: pointer;
+}
+
+/* Arquivos gratuitos */
+.selo-gratis { background: var(--wa); color: var(--wa-ink); }
+.btn-baixar {
+  display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+  background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 14px;
+  padding: 9px 14px; border-radius: 999px; border: 1px solid var(--ink); box-shadow: 2px 2px 0 var(--shadow);
+}
+.btn-baixar:hover { filter: brightness(1.08); }
+.gratis-icone {
+  display: grid; place-items: center; height: 100%; min-height: 180px; padding: 20px;
+  font-family: var(--f-display); font-weight: 700; font-size: 24px; text-align: center; color: var(--accent);
+}
+
+/* Galeria de impressões dos clientes */
+.galeria-clientes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 18px; }
+.foto-cliente {
+  margin: 0; background: var(--surface); border: 1.5px solid var(--ink); border-radius: var(--r);
+  overflow: hidden; cursor: zoom-in; transition: transform .15s, box-shadow .15s;
+}
+.foto-cliente:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--shadow); }
+.foto-cliente img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; transition: transform .3s; }
+.foto-cliente:hover img { transform: scale(1.05); }
+.foto-cliente figcaption { padding: 12px 14px; display: grid; gap: 2px; }
+.foto-cliente figcaption b { font-family: var(--f-display); font-size: 16px; }
+.foto-cliente figcaption span { font-size: 13px; color: var(--muted); }
+.foto-cliente blockquote { margin: 6px 0 0; font-size: 14px; color: var(--ink); font-style: italic; }
+#lightbox { width: min(760px, calc(100vw - 32px)); }
+#lightbox img { width: 100%; display: block; }
+#lightbox p { padding: 14px 18px; margin: 0; font-size: 14px; }
+#lightbox p b { font-family: var(--f-display); }
+
+/* Orçamento */
+#orc textarea {
+  width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg); font-family: var(--f-body); font-size: 15px; resize: vertical; min-height: 96px;
+}
+#orc select {
+  width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); font-size: 14px;
+}
+.msg-preview {
+  white-space: pre-wrap; word-break: break-word; font-family: var(--f-mono); font-size: 13px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 0; line-height: 1.55;
+}
+.vazio-secao { color: var(--muted); text-align: center; padding: 36px 16px; display: grid; gap: 12px; justify-items: center; }
+.vazio-secao p { margin: 0; max-width: 52ch; }
+footer .social { margin-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stack i, .card, .thumb img, .foto-cliente, .foto-cliente img { transition: none; }
+  .card:hover, .thumb:hover img, .foto-cliente:hover, .foto-cliente:hover img { transform: none; }
+  .grid.animar .card, main section:not([hidden]) { animation: none; }
+  body, header, .card, .btn, .btn-wa, .chip, .tab, dialog, .result, fieldset, input, select, textarea, .notice, .opcao, .kpi, .copy-area { transition: none; }
+}
 </style>
 
-</head>
-<body>
 <header>
   <div class="wrap bar">
     <a class="brand" href="#catalogo"><b id="nomeLoja">KATÚ</b><span>studio</span></a>
     <nav class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-catalogo" data-view="catalogo" aria-selected="true">Catálogo</button>
       <button class="tab" role="tab" id="tab-calculadora" data-view="calculadora" aria-selected="false">Calculadora</button>
+      <button class="tab" role="tab" id="tab-chaveiro" data-view="chaveiro" aria-selected="false"><span class="t-longo">Monte seu chaveiro</span><span class="t-curto">Chaveiro</span></button>
+      <button class="tab" role="tab" id="tab-orcamento" data-view="orcamento" aria-selected="false">Orçamento</button>
+      <button class="tab" role="tab" id="tab-gratuitos" data-view="gratuitos" aria-selected="false">Gratuitos</button>
+      <button class="tab" role="tab" id="tab-clientes" data-view="clientes" aria-selected="false">Clientes</button>
     </nav>
+    <div class="acoes-topo">
+      <div class="social" id="social-topo"></div>
+      <button class="btn-tema" id="btn-tema" type="button" aria-label="Alternar modo escuro" title="Alternar modo escuro">☾</button>
+    </div>
   </div>
 </header>
 
@@ -286,6 +395,13 @@ footer { color: var(--muted); font-size: 13px; padding-block: 24px; border-top: 
 
     <div class="filters" id="filtros">
       <input class="search" id="busca" type="search" placeholder="Buscar peça…" aria-label="Buscar peça">
+      <select class="ordenar" id="ordenar" aria-label="Ordenar catálogo">
+        <option value="padrao">Ordenar: catálogo</option>
+        <option value="nome">Nome (A–Z)</option>
+        <option value="preco-asc">Menor preço</option>
+        <option value="preco-desc">Maior preço</option>
+        <option value="data">Mais recentes</option>
+      </select>
       <div class="chips" id="categorias"></div>
     </div>
 
@@ -360,10 +476,113 @@ footer { color: var(--muted); font-size: 13px; padding-block: 24px; border-top: 
       </aside>
     </div>
   </section>
+
+  <!-- ================= MONTE SEU CHAVEIRO ================= -->
+  <section id="view-chaveiro" hidden>
+    <div class="intro">
+      <h1>Monte seu chaveiro</h1>
+      <p>Digite o nome, escolha a cor e baixe o arquivo .3mf pronto para imprimir. Base branca, letras coloridas, capelo preto e furo para a argola de metal.</p>
+    </div>
+
+    <div class="ch">
+      <div class="ch-palco">
+        <svg id="ch-preview" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prévia do chaveiro"></svg>
+        <p class="ch-medidas" id="ch-medidas">Carregando…</p>
+      </div>
+
+      <form class="ch-form" id="ch-form" autocomplete="off">
+        <fieldset>
+          <legend>Texto</legend>
+          <div class="field ch-cheio"><label for="ch-nome">Nome</label><div class="inp"><input id="ch-nome" class="txt" value="João Victor" maxlength="22"></div></div>
+          <div class="field"><label for="ch-topo">Texto de cima</label><div class="inp"><input id="ch-topo" class="txt" value="ABC" maxlength="6"></div></div>
+          <div class="field"><label for="ch-ano">Ano</label><div class="inp"><input id="ch-ano" class="txt" value="2026" maxlength="6"></div></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Impressão</legend>
+          <div class="field"><label for="ch-largura">Largura</label><div class="inp"><input id="ch-largura" type="number" min="40" max="150" step="1" value="70"><span class="u">mm</span></div></div>
+          <div class="field ch-cheio">
+            <span class="label">Cor das letras</span>
+            <div class="swatches" id="ch-cores"></div>
+            <span class="hint-s" id="ch-cor-nome"></span>
+          </div>
+        </fieldset>
+
+        <div class="ch-acoes">
+          <button class="btn primary" id="ch-baixar" type="submit">Baixar .3mf</button>
+          <a class="btn-wa" id="ch-wa" href="#" target="_blank" rel="noopener">Encomendar impresso</a>
+          <p class="nota" id="ch-aviso" hidden>O download do .3mf funciona no site publicado (GitHub Pages). Aqui na prévia do Claude ele é bloqueado.</p>
+          <p class="hint-s">O arquivo tem 4 partes: Base (branco), Letras (cor), Capelo e Capelo topo (preto). No fatiador, escolha o filamento de cada parte.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= ORÇAMENTO ================= -->
+  <section id="view-orcamento" hidden>
+    <div class="intro">
+      <h1>Peça um orçamento</h1>
+      <p>Quer um arquivo ou uma peça que não está no catálogo? Descreva o que você imagina — a mensagem já vai pronta para o WhatsApp, igual à compra de um arquivo.</p>
+    </div>
+
+    <div class="calc">
+      <form id="orc" autocomplete="off">
+        <fieldset>
+          <legend>Seu pedido</legend>
+          <div class="field ch-cheio"><label for="orc-nome">Seu nome</label><div class="inp"><input id="orc-nome" class="txt" placeholder="Como posso te chamar?"></div></div>
+          <div class="field"><label for="orc-tipo">O que você quer?</label><select id="orc-tipo">
+            <option>Arquivo digital (STL/3MF)</option>
+            <option>Peça impressa</option>
+            <option>Arquivo + peça impressa</option>
+            <option>Ainda não sei</option>
+          </select></div>
+          <div class="field"><label for="orc-qtd">Quantidade</label><div class="inp"><input id="orc-qtd" type="number" min="1" step="1" value="1"><span class="u">un</span></div></div>
+          <div class="field ch-cheio"><label for="orc-desc">Descreva o que você quer</label><textarea id="orc-desc" rows="4" placeholder="Ex.: um porta-canetas em formato de jaleco, com o nome da nutricionista na frente, uns 12 cm de altura…"></textarea></div>
+          <div class="field"><label for="orc-tamanho">Tamanho aproximado</label><div class="inp"><input id="orc-tamanho" class="txt" placeholder="Ex.: 15 cm de altura"></div></div>
+          <div class="field"><label for="orc-cor">Cor preferida</label><select id="orc-cor"></select></div>
+          <div class="field"><label for="orc-prazo">Prazo desejado</label><div class="inp"><input id="orc-prazo" type="date"></div></div>
+        </fieldset>
+      </form>
+
+      <aside class="result" aria-live="polite">
+        <div class="big"><small>Mensagem que vai para o WhatsApp</small></div>
+        <pre class="msg-preview" id="orc-preview"></pre>
+        <div class="actions">
+          <a class="btn-wa" id="orc-wa" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
+          <button class="btn" id="orc-copiar" type="button">Copiar mensagem</button>
+        </div>
+        <p class="hint-s">Sem compromisso: você só envia a mensagem e a gente combina valores e prazos por lá.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= ARQUIVOS GRATUITOS ================= -->
+  <section id="view-gratuitos" hidden>
+    <div class="intro">
+      <h1>Arquivos gratuitos</h1>
+      <p>Modelos grátis para baixar e imprimir. Sem pagamento, sem cadastro — é só baixar.</p>
+    </div>
+    <div class="grid" id="grade-gratis"></div>
+    <p class="empty" id="vazio-gratis" hidden>Nenhum arquivo gratuito por aqui ainda.</p>
+  </section>
+
+  <!-- ================= IMPRESSÕES DOS CLIENTES ================= -->
+  <section id="view-clientes" hidden>
+    <div class="intro">
+      <h1>Impressões dos clientes</h1>
+      <p>Peças impressas por quem comprou os arquivos da Katú. Clique na foto para ampliar.</p>
+    </div>
+    <div class="galeria-clientes" id="galeria-clientes"></div>
+    <div class="vazio-secao" id="vazio-clientes" hidden>
+      <p>As primeiras impressões dos clientes vão aparecer aqui.</p>
+      <a class="btn-wa" id="cta-foto-cliente" href="#" target="_blank" rel="noopener">Quero mandar a foto da minha impressão</a>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap" id="rodape"></div>
+  <div class="wrap"><div class="social" id="social-rodape"></div></div>
 </footer>
 
 <!-- Detalhe da peça -->
@@ -395,6 +614,13 @@ footer { color: var(--muted); font-size: 13px; padding-block: 24px; border-top: 
   <button class="close" id="fechar" aria-label="Fechar">×</button>
 </dialog>
 
+<!-- Foto ampliada da galeria de clientes -->
+<dialog id="lightbox" aria-label="Foto ampliada">
+  <img id="lb-foto" alt="">
+  <p id="lb-legenda"></p>
+  <button class="close" id="lb-fechar" aria-label="Fechar">×</button>
+</dialog>
+
 <script>
 /* =========================================================
    CONFIGURAÇÃO — edite só esta parte
@@ -402,6 +628,12 @@ footer { color: var(--muted); font-size: 13px; padding-block: 24px; border-top: 
 const NOME_LOJA = "Katú Studio";
 const WHATSAPP = "5592992332399";   // DDI + DDD + número, só dígitos
 const MOSTRAR_AVISO = false;
+
+// Redes sociais: coloque só o usuário (sem @). Deixe "" para esconder o botão.
+const REDES = {
+  instagram: "",   // ex.: "katu.studio"
+  tiktok: "",      // ex.: "katu.studio"
+};
 
 // Cores de filamento que o cliente pode escolher
 const CORES = [
@@ -427,6 +659,7 @@ const MODELOS = [
     fotos: ["fotos/quebra-nozes.jpg"],
     descricao: "Boneco quebra-nozes com árvore de Natal sanfonada. O boneco vem em várias partes e já configurado para AMS (multicor); a árvore é de cor única, sem AMS. Altura aproximada de 30 cm.",
     specs: "3MF · Multipartes · AMS · ~30 cm",
+    data: "2026-11-20",   // data de postagem (AAAA-MM-DD) — usada na ordenação; ajuste para a data real
     preco: 50,
     entrega: "o arquivo .3mf pelo WhatsApp",
   },
@@ -437,6 +670,7 @@ const MODELOS = [
     fotos: ["fotos/trofeu-virada-historica.jpg"],
     descricao: "Kit com 2 mini troféus em estrela para eternizar o dia 25 de outubro de 2026: “A História é Feita pelo Povo” e “A Esperança Venceu!”. Detalhes em relevo e base no formato do Brasil.",
     specs: "STL / 3MF · Kit com 2 modelos · ~12 cm",
+    data: "2026-10-26",   // data de postagem (AAAA-MM-DD) — usada na ordenação; ajuste para a data real
     preco: 25,
     entrega: "o acesso aos arquivos STL/3MF pelo Google Drive",
   },
@@ -447,6 +681,7 @@ const MODELOS = [
     fotos: ["fotos/kit-imas-4-estrelas.jpg"],
     descricao: "4 ímãs de geladeira em estrela com detalhes em alto-relevo e a data 25.10.2026: “A História é Feita pelo Povo”, “A Esperança Venceu!”, “Eu Ajudei a Fazer História” e “Todo Poder Emana do Povo”. Para decorar ou produzir para vender.",
     specs: "3MF · Kit com 4 modelos · Alto-relevo",
+    data: "2026-10-26",   // data de postagem (AAAA-MM-DD) — usada na ordenação; ajuste para a data real
     preco: 20,
     entrega: "o acesso aos 4 arquivos 3MF pelo Google Drive",
   },
@@ -457,6 +692,7 @@ const MODELOS = [
     fotos: ["fotos/porta-lapis-religioso.jpg"],
     descricao: "3 modelos de porta-lápis inspirados nas vestes litúrgicas: Estola (verde, vermelho e roxo), Coroinha (vermelho ou preto) e Padre. Em várias partes: cada cor é uma parte do modelo, então não precisa de AMS.",
     specs: "3MF · Multipartes · Sem AMS · 3 modelos",
+    data: "2026-11-02",   // data de postagem (AAAA-MM-DD) — usada na ordenação; ajuste para a data real
     preco: 30,
     // "opcoes" mostra uma escolha no detalhe do produto; a opção vai na mensagem do WhatsApp
     opcoes: [
@@ -474,6 +710,7 @@ const MODELOS = [
     fotos: ["fotos/fatiador-circular.jpg"],
     descricao: "Base com guia e anéis de corte em tamanhos diferentes para fazer recortes redondos precisos, com acabamento limpo. Fácil de imprimir e resistente para uso contínuo. Tamanhos personalizados sob consulta.",
     specs: "STL · Vários diâmetros · Tamanho sob consulta",
+    data: "2026-11-15",   // data de postagem (AAAA-MM-DD) — usada na ordenação; ajuste para a data real
     preco: 25,
     entrega: "o link do arquivo STL pelo Google Drive",
   },
@@ -484,6 +721,7 @@ const MODELOS = [
     fotos: ["fotos/boleador.jpg"],
     descricao: "Boleador em formato de flor com tampa: coloque a massa nas cavidades, feche e gire para formar bolinhas iguais de pão de queijo, brigadeiro e docinhos. Dois tamanhos no mesmo arquivo, para uso caseiro ou profissional.",
     specs: "STL · 2 tamanhos: Ø 8,5 cm e Ø 5 cm",
+    data: "2026-11-28",   // data de postagem (AAAA-MM-DD) — usada na ordenação; ajuste para a data real
     preco: 50,
     entrega: "o link do arquivo STL pelo Google Drive",
   },
@@ -494,6 +732,7 @@ const MODELOS = [
     fotos: ["fotos/clicker-morango.jpg"],
     descricao: "Chaveiro clicker de morango com alça de nome e uma letra, personalizado com o nome e a letra que você quiser. Modelo colorido, ideal para impressão multicor.",
     specs: "3MF · Nome e letra personalizados · Colorido",
+    data: "2026-12-03",   // data de postagem (AAAA-MM-DD) — usada na ordenação; ajuste para a data real
     preco: 50,
     // "personalizar" acrescenta estes campos na mensagem do WhatsApp para o cliente preencher
     personalizar: ["Nome", "Letra"],
@@ -506,6 +745,7 @@ const MODELOS = [
     fotos: ["fotos/mini-mesinhas-bluey-bingo-v2.jpg"],
     descricao: "Mini mesas decorativas com Bluey e Bingo segurando o tampo. Peças divertidas para decorar o quarto ou o cantinho de quem ama os personagens. Cada personagem é vendido separadamente.",
     specs: "3MF · Pronto para imprimir",
+    data: "2026-12-08",   // data de postagem (AAAA-MM-DD) — usada na ordenação; ajuste para a data real
     preco: 30,
     opcoes: [
       { nome: "Bluey", detalhe: "Mini mesinha azul", preco: 30 },
@@ -517,15 +757,38 @@ const MODELOS = [
   // Exemplo de peça impressa (apague as barras // para usar):
   // { nome: "Vaso Espiral", categoria: "Decoração", tipo: "peca", fotos: ["fotos/vaso.jpg"],
   //   descricao: "Vaso torcido de 12 cm.", specs: "PLA Silk · 68 g", preco: 49.90, cor: "Lilás" },
+
+  // Exemplo de arquivo gratuito (aparece na aba "Gratuitos" com botão de baixar):
+  // { nome: "Suporte de Celular", categoria: "Utilidades", tipo: "gratuito", fotos: ["fotos/suporte.jpg"],
+  //   descricao: "Suporte simples para celular.", specs: "STL · Grátis", preco: 0,
+  //   link: "https://drive.google.com/file/d/SEU-LINK/view?usp=sharing", data: "2026-12-10" },
+];
+
+// Fotos de impressões dos clientes (aba "Clientes").
+// Coloque as fotos na pasta fotos/. "depoimento" é opcional.
+const CLIENTES = [
+  // Exemplos — apague as barras // e troque pelos seus clientes:
+  // { foto: "fotos/cliente-1.jpg", cliente: "Maria", peca: "Quebra-Nozes de Natal",
+  //   depoimento: "Ficou perfeito, imprimiu liso e as cores ficaram lindas!" },
+  // { foto: "fotos/cliente-2.jpg", cliente: "João", peca: "Boleador para Pãezinhos",
+  //   depoimento: "Usei no fim de semana, as bolinhas saíram todas iguais." },
 ];
 /* ========================================================= */
 
 const $ = (s) => document.querySelector(s);
 const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const formatarData = (iso) => {
+  try { return new Date(iso + "T00:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }); }
+  catch (e) { return iso; }
+};
 const ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>';
 
 // Link do WhatsApp com a mensagem já escrita
 function linkWhats(modelo, cor, opcao) {
+  if (modelo.tipo === "gratuito") {
+    const msg = `Olá! Vi o arquivo gratuito *${modelo.nome}* no site da ${NOME_LOJA} e quero baixar. Pode me mandar o link?`;
+    return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  }
   const item = opcao ? `*${modelo.nome} – ${opcao.nome}* (${brl(opcao.preco)})` : `*${modelo.nome}* (${brl(modelo.preco)})`;
   const msg = modelo.tipo === "arquivo"
     ? `Olá! Vi no catálogo da ${NOME_LOJA} e quero comprar o arquivo digital: ${item}. Como faço o pagamento?` +
@@ -535,21 +798,47 @@ function linkWhats(modelo, cor, opcao) {
 }
 
 /* ---------------- Abas ---------------- */
+const ABAS = ["catalogo", "calculadora", "chaveiro", "orcamento", "gratuitos", "clientes"];
 function abrirAba(nome) {
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.view === nome));
-  $("#view-catalogo").hidden = nome !== "catalogo";
-  $("#view-calculadora").hidden = nome !== "calculadora";
+  ABAS.forEach(a => $("#view-" + a).hidden = a !== nome);
   try { history.replaceState(null, "", "#" + nome); } catch (e) {}
 }
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => abrirAba(t.dataset.view));
-abrirAba(location.hash === "#calculadora" ? "calculadora" : "catalogo");
+abrirAba(ABAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "catalogo");
+
+/* ---------------- Modo escuro ---------------- */
+const TEMA_KEY = "katu-tema";
+function temaEscuroAtivo() {
+  try { const salvo = localStorage.getItem(TEMA_KEY); if (salvo) return salvo === "escuro"; } catch (e) {}
+  return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function aplicarTema(escuro) {
+  document.documentElement.setAttribute("data-theme", escuro ? "dark" : "light");
+  try { localStorage.setItem(TEMA_KEY, escuro ? "escuro" : "claro"); } catch (e) {}
+  $("#btn-tema").textContent = escuro ? "☀" : "☾";
+  $("#btn-tema").setAttribute("aria-label", escuro ? "Mudar para o modo claro" : "Mudar para o modo escuro");
+}
+aplicarTema(temaEscuroAtivo());
+$("#btn-tema").onclick = () => aplicarTema(document.documentElement.getAttribute("data-theme") !== "dark");
+
+/* ---------------- Redes sociais ---------------- */
+const ICON_INSTA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>';
+function botoesSociais() {
+  const b = [`<a class="btn-social" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">${ICON_WA}WhatsApp</a>`];
+  if (REDES.instagram) b.push(`<a class="btn-social" href="https://instagram.com/${REDES.instagram.replace(/^@/, "")}" target="_blank" rel="noopener">${ICON_INSTA}Instagram</a>`);
+  if (REDES.tiktok) b.push(`<a class="btn-social" href="https://tiktok.com/@${REDES.tiktok.replace(/^@/, "")}" target="_blank" rel="noopener"><span class="nota-musical">♪</span>TikTok</a>`);
+  return b.join("");
+}
+$("#social-topo").innerHTML = botoesSociais();
+$("#social-rodape").innerHTML = botoesSociais();
 
 $("#aviso").hidden = !MOSTRAR_AVISO;
 $("#rodape").textContent = `${NOME_LOJA} · Compras e encomendas pelo WhatsApp +${WHATSAPP}`;
 
 /* ---------------- Catálogo ---------------- */
 let categoriaAtual = "Todas";
-const categorias = ["Todas", ...new Set(MODELOS.map(m => m.categoria))];
+const categorias = ["Todas", ...new Set(MODELOS.filter(m => m.tipo !== "gratuito").map(m => m.categoria))];
 $("#categorias").innerHTML = categorias.map(c =>
   `<button class="chip" type="button" data-cat="${c}" aria-pressed="${c === categoriaAtual}">${c}</button>`).join("");
 $("#categorias").onclick = (e) => {
@@ -559,10 +848,10 @@ $("#categorias").onclick = (e) => {
   filtrar();
 };
 $("#busca").oninput = filtrar;
-$("#filtros").hidden = MODELOS.length < 4;   // busca e filtros só aparecem com 4+ itens
+$("#filtros").hidden = MODELOS.filter(m => m.tipo !== "gratuito").length < 4;   // busca e filtros só aparecem com 4+ itens pagos
 
 $("#grade").innerHTML = MODELOS.map((m, i) => `
-  <article class="card" data-i="${i}">
+  <article class="card" data-i="${i}" style="--i:${i}">
     <button class="thumb" type="button" data-ver="${i}" aria-label="Ver detalhes de ${m.nome}">
       ${m.fotos && m.fotos.length
         ? `<img src="${m.fotos[0]}" alt="${m.nome}" loading="lazy">`
@@ -575,6 +864,7 @@ $("#grade").innerHTML = MODELOS.map((m, i) => `
       <h3>${m.nome}</h3>
       <p class="desc">${m.descricao}</p>
       <p class="specs">${m.specs || ""}</p>
+      ${m.data ? `<p class="data-post">Publicado em ${formatarData(m.data)}</p>` : ""}
       <div class="card-foot">
         <div class="price"><small>${m.opcoes ? "a partir de" : m.tipo === "arquivo" ? "arquivo digital" : "a partir de"}</small><b>${brl(m.preco)}</b></div>
         <a class="btn-wa" href="${linkWhats(m)}" target="_blank" rel="noopener">${ICON_WA}${m.tipo === "arquivo" ? "Comprar" : "Pedir"}</a>
@@ -582,18 +872,34 @@ $("#grade").innerHTML = MODELOS.map((m, i) => `
     </div>
   </article>`).join("");
 
-function filtrar() {
+let ordemAtual = "padrao";
+const precoEfetivo = (m) => m.opcoes ? Math.min(...m.opcoes.map(o => o.preco)) : m.preco;
+function filtrar(animar) {
   const q = $("#busca").value.trim().toLowerCase();
-  let visiveis = 0;
-  document.querySelectorAll(".card").forEach(card => {
+  const visiveis = [];
+  document.querySelectorAll("#grade .card").forEach(card => {
     const m = MODELOS[card.dataset.i];
-    const ok = (categoriaAtual === "Todas" || m.categoria === categoriaAtual) &&
+    const ok = m.tipo !== "gratuito" &&
+               (categoriaAtual === "Todas" || m.categoria === categoriaAtual) &&
                (m.nome + " " + m.descricao).toLowerCase().includes(q);
     card.hidden = !ok;
-    if (ok) visiveis++;
+    if (ok) visiveis.push(card);
   });
-  $("#vazio").hidden = visiveis > 0;
+  const porNome = (a, b) => MODELOS[a.dataset.i].nome.localeCompare(MODELOS[b.dataset.i].nome, "pt-BR");
+  const comparadores = {
+    padrao: (a, b) => +a.dataset.i - +b.dataset.i,   // volta à ordem do catálogo
+    nome: porNome,
+    "preco-asc": (a, b) => precoEfetivo(MODELOS[a.dataset.i]) - precoEfetivo(MODELOS[b.dataset.i]) || porNome(a, b),
+    "preco-desc": (a, b) => precoEfetivo(MODELOS[b.dataset.i]) - precoEfetivo(MODELOS[a.dataset.i]) || porNome(a, b),
+    data: (a, b) => (MODELOS[b.dataset.i].data || "").localeCompare(MODELOS[a.dataset.i].data || "") || (+a.dataset.i - +b.dataset.i),
+  };
+  visiveis.sort(comparadores[ordemAtual] || comparadores.padrao);
+  visiveis.forEach(c => $("#grade").appendChild(c));   // reordena os cartões na grade
+  if (animar) { const g = $("#grade"); g.classList.remove("animar"); void g.offsetWidth; g.classList.add("animar"); }
+  $("#vazio").hidden = visiveis.length > 0;
 }
+$("#ordenar").onchange = (e) => { ordemAtual = e.target.value; filtrar(true); };
+$("#grade").classList.add("animar");   // animação de entrada dos cartões
 
 /* ---------------- Detalhe da peça (modal) ---------------- */
 let modeloAtual = null;
@@ -627,13 +933,14 @@ $("#cores").onclick = (e) => { const s = e.target.closest(".sw"); if (s) escolhe
 
 function abrirModal(i) {
   const m = MODELOS[i]; modeloAtual = m;
+  const gratuito = m.tipo === "gratuito";
   const fotos = m.fotos || [];
   $("#mCat").textContent = m.categoria;
   $("#mNome").textContent = m.nome;
   $("#mDesc").textContent = m.descricao;
-  $("#mSpecs").textContent = m.specs || "";
-  $("#mPrecoRotulo").textContent = m.opcoes ? "a partir de" : m.tipo === "arquivo" ? "arquivo digital" : "a partir de";
-  $("#mPreco").textContent = brl(m.preco);
+  $("#mSpecs").textContent = [m.specs, m.data ? "Publicado em " + formatarData(m.data) : ""].filter(Boolean).join(" · ");
+  $("#mPrecoRotulo").textContent = m.opcoes ? "a partir de" : gratuito ? "arquivo digital grátis" : m.tipo === "arquivo" ? "arquivo digital" : "a partir de";
+  $("#mPreco").textContent = gratuito ? "Grátis" : brl(m.preco);
   $("#mFoto").alt = m.nome;
   $("#mFoto").hidden = !fotos.length;
   $("#mMinis").innerHTML = fotos.length > 1
@@ -649,6 +956,14 @@ function abrirModal(i) {
     `<button class="opcao" type="button" data-k="${k}" aria-pressed="false"><span>${o.nome}${o.detalhe ? `<small>${o.detalhe}</small>` : ""}</span><b>${brl(o.preco)}</b></button>`).join("");
   if (m.opcoes) {
     escolherOpcao(0);
+  } else if (gratuito) {
+    if (m.link) {
+      $("#mWa").href = m.link;
+      $("#mWa").textContent = "Baixar grátis";
+    } else {
+      $("#mWa").href = linkWhats(m);
+      $("#mWa").innerHTML = `${ICON_WA}Pedir o arquivo grátis`;
+    }
   } else if (arquivo) {
     $("#mWa").href = linkWhats(m);
     $("#mWa").innerHTML = `${ICON_WA}Comprar pelo WhatsApp`;
@@ -661,6 +976,111 @@ function abrirModal(i) {
 $("#grade").addEventListener("click", (e) => { const b = e.target.closest("[data-ver]"); if (b) abrirModal(+b.dataset.ver); });
 $("#fechar").onclick = () => $("#modal").close();
 $("#modal").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+/* ---------------- Orçamento ---------------- */
+$("#orc-cor").innerHTML = ["Tanto faz", ...CORES.map(c => c.nome), "Multicolorido (AMS)"].map(c => `<option>${c}</option>`).join("");
+function textoOrcamentoCliente() {
+  const nome = $("#orc-nome").value.trim();
+  const linhas = [`Olá! Vi o site da ${NOME_LOJA} e quero pedir um orçamento:`];
+  if (nome) linhas.push(`\nNome: ${nome}`);
+  linhas.push(`\nO que eu quero: ${$("#orc-desc").value.trim() || "(descrever aqui)"}`);
+  linhas.push(`Tipo: ${$("#orc-tipo").value}`);
+  const tamanho = $("#orc-tamanho").value.trim();
+  if (tamanho) linhas.push(`Tamanho aproximado: ${tamanho}`);
+  linhas.push(`Cor: ${$("#orc-cor").value}`);
+  linhas.push(`Quantidade: ${Math.max(1, parseInt($("#orc-qtd").value) || 1)}`);
+  const prazo = $("#orc-prazo").value;
+  if (prazo) linhas.push(`Prazo desejado: ${formatarData(prazo)}`);
+  return linhas.join("\n");
+}
+function atualizarOrcamento() {
+  const msg = textoOrcamentoCliente();
+  $("#orc-preview").textContent = msg;
+  $("#orc-wa").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
+$("#orc").addEventListener("input", atualizarOrcamento);
+$("#orc-copiar").onclick = () => {
+  const texto = textoOrcamentoCliente();
+  const botao = $("#orc-copiar");
+  try {
+    navigator.clipboard.writeText(texto).then(() => {
+      botao.textContent = "Copiado";
+      setTimeout(() => botao.textContent = "Copiar mensagem", 1800);
+    }, () => { botao.textContent = "Não foi possível copiar"; });
+  } catch (e) { botao.textContent = "Não foi possível copiar"; }
+};
+atualizarOrcamento();
+
+/* ---------------- Arquivos gratuitos ---------------- */
+function renderGratuitos() {
+  const gratis = MODELOS.filter(m => m.tipo === "gratuito");
+  const chaveiro = `<article class="card" style="--i:0">
+    <div class="thumb"><div class="gratis-icone">Seu nome aqui</div><span class="selo selo-gratis">Grátis</span></div>
+    <div class="card-body">
+      <span class="cat">Chaveiros</span>
+      <h3>Monte seu chaveiro</h3>
+      <p class="desc">Digite o nome, escolha a cor e baixe o arquivo .3mf pronto para imprimir — grátis, direto no navegador.</p>
+      <p class="specs">3MF · Nome personalizado · Sem AMS</p>
+      <div class="card-foot">
+        <div class="price"><small>arquivo digital</small><b>Grátis</b></div>
+        <button class="btn-baixar" type="button" id="gratis-chaveiro">Montar grátis</button>
+      </div>
+    </div>
+  </article>`;
+  const cards = gratis.map((m, k) => {
+    const i = MODELOS.indexOf(m);
+    return `<article class="card" style="--i:${k + 1}">
+    <button class="thumb" type="button" data-ver="${i}" aria-label="Ver detalhes de ${m.nome}">
+      ${m.fotos && m.fotos.length ? `<img src="${m.fotos[0]}" alt="${m.nome}" loading="lazy">` : `<span class="sem-foto">Foto em breve</span>`}
+      <span class="selo selo-gratis">Grátis</span>
+    </button>
+    <div class="card-body">
+      <span class="cat">${m.categoria}</span>
+      <h3>${m.nome}</h3>
+      <p class="desc">${m.descricao}</p>
+      <p class="specs">${m.specs || ""}</p>
+      ${m.data ? `<p class="data-post">Publicado em ${formatarData(m.data)}</p>` : ""}
+      <div class="card-foot">
+        <div class="price"><small>arquivo digital</small><b>Grátis</b></div>
+        ${m.link ? `<a class="btn-baixar" href="${m.link}" target="_blank" rel="noopener">Baixar grátis</a>` : `<a class="btn-wa" href="${linkWhats(m)}" target="_blank" rel="noopener">${ICON_WA}Pedir pelo WhatsApp</a>`}
+      </div>
+    </div>
+  </article>`;
+  }).join("");
+  $("#grade-gratis").innerHTML = chaveiro + cards;
+  $("#grade-gratis").classList.add("animar");
+  $("#vazio-gratis").hidden = true;   // o chaveiro grátis sempre aparece
+  const btn = $("#gratis-chaveiro");
+  if (btn) btn.onclick = () => abrirAba("chaveiro");
+}
+$("#grade-gratis").addEventListener("click", (e) => { const b = e.target.closest("[data-ver]"); if (b) abrirModal(+b.dataset.ver); });
+
+/* ---------------- Impressões dos clientes ---------------- */
+function renderClientes() {
+  $("#vazio-clientes").hidden = CLIENTES.length > 0;
+  $("#galeria-clientes").innerHTML = CLIENTES.map((c, i) => `
+    <figure class="foto-cliente" data-i="${i}" tabindex="0" role="button" aria-label="Ampliar foto de ${c.cliente}">
+      <img src="${c.foto}" alt="Impressão de ${c.peca} por ${c.cliente}" loading="lazy">
+      <figcaption><b>${c.cliente}</b><span>${c.peca}</span>${c.depoimento ? `<blockquote>“${c.depoimento}”</blockquote>` : ""}</figcaption>
+    </figure>`).join("");
+  $("#cta-foto-cliente").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá! Imprimi um arquivo da ${NOME_LOJA} e quero mandar a foto da minha impressão para aparecer no site.`)}`;
+}
+function abrirLightbox(i) {
+  const c = CLIENTES[i]; if (!c) return;
+  $("#lb-foto").src = c.foto;
+  $("#lb-foto").alt = `Impressão de ${c.peca} por ${c.cliente}`;
+  $("#lb-legenda").innerHTML = `<b>${c.cliente}</b> · ${c.peca}${c.depoimento ? ` — “${c.depoimento}”` : ""}`;
+  $("#lightbox").showModal();
+}
+$("#galeria-clientes").addEventListener("click", (e) => { const f = e.target.closest(".foto-cliente"); if (f) abrirLightbox(+f.dataset.i); });
+$("#galeria-clientes").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const f = e.target.closest(".foto-cliente"); if (f) { e.preventDefault(); abrirLightbox(+f.dataset.i); }
+});
+$("#lb-fechar").onclick = () => $("#lightbox").close();
+$("#lightbox").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+renderClientes();
+renderGratuitos();
 
 /* ---------------- Calculadora ---------------- */
 const CAMPOS = ["peso","precoKg","horas","minutos","potencia","kwh","valorMaq","vidaUtil","falha","posMin","valorHora","extras","margem","qtd"];
@@ -743,5 +1163,314 @@ try {
 } catch (e) {}
 calcular();
 </script>
-</body>
-</html>
+
+
+<!-- ================= MONTE SEU CHAVEIRO ================= -->
+<script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/earcut@2.2.4/dist/earcut.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+(() => {
+/* ---------- Configuração do chaveiro ---------- */
+const ALTURA_BASE   = 3.0;  // mm - espessura da base branca
+const ALTURA_LETRAS = 1.2;  // mm - relevo das letras
+const ALTURA_CAPELO = 1.8;  // mm - relevo do topo do capelo
+const BORDA         = 26;   // largura da borda branca (unidades do desenho)
+const FONTES = { nome: "fontes/AlfaSlabOne-Regular.ttf", topo: "fontes/LilitaOne-Regular.ttf" };
+
+// Cores das letras: usa as cores de filamento da loja (menos branco e preto)
+const CORES_LETRA = CORES.filter(c => c.nome !== "Branco" && c.nome !== "Preto");
+let corAtual = CORES_LETRA.find(c => c.nome === "Verde") || CORES_LETRA[0];
+let fonteNome, fonteTopo, pecasAtuais = null;
+
+const el = id => document.getElementById(id);
+const valor = id => el(id).value.trim();
+
+/* ---------- Geometria 2D (Clipper) ---------- */
+const C = ClipperLib;
+const SC = 100; // o Clipper trabalha com inteiros
+
+const pt = (x, y) => ({ X: Math.round(x * SC), Y: Math.round(y * SC) });
+const poli = pts => [pts.map(([x, y]) => pt(x, y))];
+const circulo = (cx, cy, r, n = 48) =>
+  [Array.from({ length: n }, (_, i) => pt(cx + r * Math.cos(2 * Math.PI * i / n), cy + r * Math.sin(2 * Math.PI * i / n)))];
+
+function operacao(tipo, a, b) {
+  const c = new C.Clipper();
+  c.AddPaths(a, C.PolyType.ptSubject, true);
+  if (b) c.AddPaths(b, C.PolyType.ptClip, true);
+  const out = new C.Paths();
+  c.Execute(tipo, out, C.PolyFillType.pftNonZero, C.PolyFillType.pftNonZero);
+  return out;
+}
+const uniao = (...lista) => operacao(C.ClipType.ctUnion, [].concat(...lista));
+const menos = (a, b) => operacao(C.ClipType.ctDifference, a, b);
+
+// Aumenta a forma (ou dá espessura a uma linha) com cantos arredondados
+function engordar(paths, d, linhaAberta) {
+  const o = new C.ClipperOffset(2, 0.25 * SC);
+  o.AddPaths(paths, C.JoinType.jtRound, linhaAberta ? C.EndType.etOpenRound : C.EndType.etClosedPolygon);
+  const out = new C.Paths();
+  o.Execute(out, d * SC);
+  return out;
+}
+
+// Contorno do texto (opentype) -> polígonos
+function textoParaPoligonos(path) {
+  const polys = []; let atual = []; let x = 0, y = 0;
+  const add = (px, py) => atual.push(pt(px, py));
+  for (const c of path.commands) {
+    if (c.type === 'M') { if (atual.length > 2) polys.push(atual); atual = []; add(c.x, c.y); }
+    else if (c.type === 'L') add(c.x, c.y);
+    else if (c.type === 'Q') {
+      for (let i = 1; i <= 8; i++) { const t = i / 8, a = (1 - t) ** 2, b = 2 * (1 - t) * t, d = t * t;
+        add(a * x + b * c.x1 + d * c.x, a * y + b * c.y1 + d * c.y); }
+    } else if (c.type === 'C') {
+      for (let i = 1; i <= 10; i++) { const t = i / 10, a = (1 - t) ** 3, b = 3 * (1 - t) ** 2 * t, d = 3 * (1 - t) * t * t, e = t ** 3;
+        add(a * x + b * c.x1 + d * c.x2 + e * c.x, a * y + b * c.y1 + d * c.y2 + e * c.y); }
+    } else if (c.type === 'Z') { if (atual.length > 2) polys.push(atual); atual = []; }
+    if (c.x !== undefined) { x = c.x; y = c.y; }
+  }
+  if (atual.length > 2) polys.push(atual);
+  return polys;
+}
+
+// Texto centralizado em cx que cabe em larguraMax
+function texto(fonte, str, tamanho, larguraMax, cx, baseline) {
+  let bb = fonte.getPath(str, 0, 0, tamanho).getBoundingBox();
+  if (bb.x2 - bb.x1 > larguraMax) tamanho *= larguraMax / (bb.x2 - bb.x1);
+  bb = fonte.getPath(str, 0, 0, tamanho).getBoundingBox();
+  const path = fonte.getPath(str, cx - (bb.x1 + bb.x2) / 2, baseline, tamanho);
+  return { polys: textoParaPoligonos(path), bb: path.getBoundingBox(), tamanho };
+}
+
+/* ---------- Monta as peças ---------- */
+function gerarPecas(nome, topo, ano) {
+  const CX = 500;
+  const A = texto(fonteTopo, topo || 'ABC', 300, 640, CX, 400);
+  const k = A.tamanho / 300; // escala do capelo e do furo
+  const N = texto(fonteNome, nome || 'Nome', 120, 780, CX, 540);
+
+  // Ano dentro da "pílula"
+  let pilula = [], numeros = [];
+  const pilulaY = Math.max(622, N.bb.y2 + 52);
+  if (ano) {
+    const Y = texto(fonteTopo, ano, 58, 600, CX, 0);
+    const dy = pilulaY - (Y.bb.y1 + Y.bb.y2) / 2;
+    numeros = Y.polys.map(p => p.map(q => ({ X: q.X, Y: q.Y + Math.round(dy * SC) })));
+    const meia = (Y.bb.x2 - Y.bb.x1) / 2 + 50 - 39;
+    pilula = engordar([[pt(CX - meia, pilulaY), pt(CX + meia, pilulaY)]], 39, true);
+  }
+
+  // Capelo: desenhado em coordenadas locais e posicionado sobre a primeira letra
+  const ox = A.bb.x1 + 30 * k, oy = A.bb.y1 + 5 * k;
+  const T = ([x, y]) => [ox + k * x, oy + k * y];
+  const curva = (p0, c, p1, n = 10) => Array.from({ length: n }, (_, i) => {
+    const t = (i + 1) / n; return [0, 1].map(j => (1 - t) ** 2 * p0[j] + 2 * (1 - t) * t * c[j] + t * t * p1[j]);
+  });
+  const placa  = poli([[-95, -45], [85, -115], [235, -55], [55, 15]].map(T));
+  const faixa  = poli([[-15, -10], [165, -62], [172, 10], ...curva([172, 10], [95, 48], [-8, 55])].map(T));
+  const cordao = engordar([[[70, -50], ...curva([70, -50], [-10, -80], [-60, -30]), [-60, 58]].map(T).map(([x, y]) => pt(x, y))], 8 * k, true);
+  const pingente = uniao(circulo(...T([-60, 58]), 14 * k), poli([[-74, 62], [-46, 62], [-30, 128], [-90, 128]].map(T)));
+
+  // Aba com o furo para a argola de metal
+  const hx = A.bb.x1 + (A.bb.x2 - A.bb.x1) * 0.6, hy = A.bb.y1 - 75 * k;
+  const aba  = circulo(hx, hy, 58 * k);
+  const furo = circulo(hx, hy, 27 * k);
+  const ponte = poli([[hx - 40 * k, hy], [hx + 40 * k, hy], [hx + 40 * k, A.bb.y1 + 40], [hx - 40 * k, A.bb.y1 + 40]]);
+
+  // Retângulo que une as duas linhas de texto na base
+  const w = Math.min(A.bb.x2 - A.bb.x1, N.bb.x2 - N.bb.x1) / 2;
+  const cola = poli([[CX - w, 330], [CX + w, 330], [CX + w, 540], [CX - w, 540]]);
+
+  // Peças finais, sem sobreposição entre elas
+  const capeloTopo = menos(placa, cordao);
+  const capelo     = menos(faixa, uniao(placa, cordao));
+  let letras = uniao(A.polys, N.polys, menos(pilula, numeros));
+  letras = menos(letras, uniao(placa, faixa));
+  letras = menos(uniao(letras, cordao, pingente), engordar(furo, 3));
+
+  const tudo = uniao(A.polys, N.polys, pilula, placa, faixa, cordao, pingente, aba, ponte, cola);
+  const base = menos(engordar(tudo, BORDA), furo);
+
+  return { base, letras, capelo, capeloTopo };
+}
+
+/* ---------- Malha 3D ---------- */
+function area(r) { let s = 0; for (let i = 0; i < r.length; i++) { const [x1, y1] = r[i], [x2, y2] = r[(i + 1) % r.length]; s += x1 * y2 - x2 * y1; } return s / 2; }
+
+function paraExPoligonos(paths) {
+  const c = new C.Clipper();
+  c.AddPaths(paths, C.PolyType.ptSubject, true);
+  const arvore = new C.PolyTree();
+  c.Execute(C.ClipType.ctUnion, arvore, C.PolyFillType.pftNonZero, C.PolyFillType.pftNonZero);
+  return C.JS.PolyTreeToExPolygons(arvore);
+}
+
+// Extruda os polígonos entre z0 e z1 (mm). "mm" converte um ponto do desenho para mm.
+function extrudar(paths, z0, z1, mm) {
+  const V = [], F = [];
+  for (const ex of paraExPoligonos(paths)) {
+    const limpar = r => C.Clipper.CleanPolygon(r, 0.05 * SC).map(mm);
+    const externo = limpar(ex.outer);
+    if (externo.length < 3 || Math.abs(area(externo)) < 0.05) continue; // ignora pedaços minúsculos
+    const aneis = [externo, ...ex.holes.map(limpar).filter(r => r.length >= 3)];
+    aneis.forEach((r, i) => { if ((i === 0) !== (area(r) > 0)) r.reverse(); }); // contorno anti-horário, furos horário
+
+    const plano = [], furos = []; let n = 0;
+    aneis.forEach((r, i) => { if (i) furos.push(n); r.forEach(([x, y]) => plano.push(x, y)); n += r.length; });
+    const ini = V.length;
+    aneis.forEach(r => r.forEach(([x, y]) => V.push([x, y, z0]))); // vértices de baixo
+    aneis.forEach(r => r.forEach(([x, y]) => V.push([x, y, z1]))); // vértices de cima
+
+    const tri = earcut(plano, furos, 2);
+    for (let i = 0; i < tri.length; i += 3) {
+      let [a, b, c] = [tri[i], tri[i + 1], tri[i + 2]];
+      const cr = (plano[2*b] - plano[2*a]) * (plano[2*c+1] - plano[2*a+1]) - (plano[2*b+1] - plano[2*a+1]) * (plano[2*c] - plano[2*a]);
+      if (cr < 0) [b, c] = [c, b];
+      F.push([ini + n + a, ini + n + b, ini + n + c]); // tampa de cima
+      F.push([ini + a, ini + c, ini + b]);             // tampa de baixo
+    }
+    let off = 0;
+    for (const r of aneis) { // paredes laterais
+      for (let j = 0; j < r.length; j++) {
+        const a = ini + off + j, b = ini + off + (j + 1) % r.length;
+        F.push([a, b, b + n], [a, b + n, a + n]);
+      }
+      off += r.length;
+    }
+  }
+  return { V, F };
+}
+
+function limites(paths) {
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const r of paths) for (const p of r) {
+    minX = Math.min(minX, p.X / SC); maxX = Math.max(maxX, p.X / SC);
+    minY = Math.min(minY, p.Y / SC); maxY = Math.max(maxY, p.Y / SC);
+  }
+  return { minX, minY, maxX, maxY };
+}
+
+/* ---------- Arquivo 3MF ---------- */
+async function gerar3mf(pecas, larguraMm, corHex) {
+  const b = limites(pecas.base);
+  const s = larguraMm / (b.maxX - b.minX);
+  const mm = p => [(p.X / SC - b.minX) * s, (b.maxY - p.Y / SC) * s]; // inverte o Y (no SVG ele cresce para baixo)
+
+  const partes = [
+    { nome: 'Base',        mat: 0, malha: extrudar(pecas.base, 0, ALTURA_BASE, mm) },
+    { nome: 'Letras',      mat: 1, malha: extrudar(pecas.letras, ALTURA_BASE, ALTURA_BASE + ALTURA_LETRAS, mm) },
+    { nome: 'Capelo',      mat: 2, malha: extrudar(pecas.capelo, ALTURA_BASE, ALTURA_BASE + ALTURA_LETRAS, mm) },
+    { nome: 'Capelo topo', mat: 2, malha: extrudar(pecas.capeloTopo, ALTURA_BASE, ALTURA_BASE + ALTURA_CAPELO, mm) },
+  ];
+
+  let objetos = '', componentes = '';
+  partes.forEach((p, i) => {
+    const id = i + 2;
+    const v = p.malha.V.map(([x, y, z]) => `<vertex x="${x.toFixed(3)}" y="${y.toFixed(3)}" z="${z.toFixed(3)}"/>`).join('');
+    const t = p.malha.F.map(([a, b, c]) => `<triangle v1="${a}" v2="${b}" v3="${c}"/>`).join('');
+    objetos += `<object id="${id}" type="model" name="${p.nome}" pid="1" pindex="${p.mat}"><mesh><vertices>${v}</vertices><triangles>${t}</triangles></mesh></object>\n`;
+    componentes += `<component objectid="${id}"/>`;
+  });
+
+  const modelo = `<?xml version="1.0" encoding="UTF-8"?>
+<model unit="millimeter" xml:lang="pt-BR" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">
+<resources>
+<basematerials id="1"><base name="Branco" displaycolor="#FFFFFF"/><base name="Cor" displaycolor="${corHex.toUpperCase()}"/><base name="Preto" displaycolor="#111111"/></basematerials>
+${objetos}<object id="6" type="model" name="Chaveiro"><components>${componentes}</components></object>
+</resources>
+<build><item objectid="6"/></build>
+</model>`;
+
+  const semPasta = { createFolders: false };
+  const zip = new JSZip();
+  zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>`, semPasta);
+  zip.file('_rels/.rels', `<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>`, semPasta);
+  zip.file('3D/3dmodel.model', modelo, semPasta);
+  return zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'model/3mf' });
+}
+
+/* ---------- Prévia e tela ---------- */
+const caminho = paths => paths.map(r => 'M' + r.map(p => `${p.X / SC} ${p.Y / SC}`).join('L') + 'Z').join('');
+const largura = () => Math.min(150, Math.max(40, +valor('ch-largura') || 70));
+
+function atualizarWhats() {
+  const msg = `Olá! Montei um chaveiro no site da ${NOME_LOJA} e quero encomendar impresso:\n\n` +
+    `Nome: ${valor('ch-nome')}\nTexto de cima: ${valor('ch-topo')}\nAno: ${valor('ch-ano')}\n` +
+    `Cor das letras: ${corAtual.nome}\nLargura: ${largura()} mm`;
+  el('ch-wa').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
+
+function atualizar() {
+  atualizarWhats();
+  if (!fonteNome) return;
+  pecasAtuais = gerarPecas(valor('ch-nome'), valor('ch-topo'), valor('ch-ano'));
+  const p = pecasAtuais;
+  const b = limites(p.base), m = 30;
+  const svg = el('ch-preview');
+  svg.setAttribute('viewBox', `${b.minX - m} ${b.minY - m} ${b.maxX - b.minX + 2 * m} ${b.maxY - b.minY + 2 * m + 10}`);
+  svg.innerHTML = `
+    <g fill-rule="evenodd">
+      <path d="${caminho(p.base)}" fill="#1e1712" opacity=".85" transform="translate(5 9)"/>
+      <path d="${caminho(p.base)}" fill="#fdfbf6" stroke="#1e1712" stroke-width="3"/>
+      <path d="${caminho(p.letras)}" fill="#000" opacity=".3" transform="translate(0 6)"/>
+      <path d="${caminho(p.letras)}" fill="${corAtual.hex}"/>
+      <path d="${caminho(p.capelo)}" fill="#1b1b1b"/>
+      <path d="${caminho(p.capeloTopo)}" fill="#000" opacity=".4" transform="translate(0 5)"/>
+      <path d="${caminho(p.capeloTopo)}" fill="#2c2c2c"/>
+    </g>`;
+  const alt = largura() * (b.maxY - b.minY) / (b.maxX - b.minX);
+  el('ch-medidas').textContent = `${largura()} × ${alt.toFixed(0)} × ${(ALTURA_BASE + ALTURA_CAPELO).toFixed(1)} mm`;
+}
+
+// Bolinhas de cor
+el('ch-cores').innerHTML = CORES_LETRA.map(c =>
+  `<button class="sw" type="button" data-cor="${c.nome}" style="background:${c.hex}" aria-label="${c.nome}" title="${c.nome}"></button>`).join('');
+function marcarCor() {
+  el('ch-cores').querySelectorAll('.sw').forEach(s => s.setAttribute('aria-pressed', s.dataset.cor === corAtual.nome));
+  el('ch-cor-nome').textContent = corAtual.nome;
+}
+el('ch-cores').onclick = e => {
+  const s = e.target.closest('.sw'); if (!s) return;
+  corAtual = CORES_LETRA.find(c => c.nome === s.dataset.cor);
+  marcarCor(); atualizar();
+};
+marcarCor();
+
+let espera;
+el('ch-form').addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(atualizar, 120); });
+
+el('ch-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!pecasAtuais) return;
+  const botao = el('ch-baixar');
+  botao.disabled = true; botao.textContent = 'Gerando…';
+  try {
+    atualizar();
+    const blob = await gerar3mf(pecasAtuais, largura(), corAtual.hex);
+    const nome = (valor('ch-nome') || 'chaveiro').normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `chaveiro-${nome}.3mf`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } finally {
+    botao.disabled = false; botao.textContent = 'Baixar .3mf';
+  }
+});
+
+// Dentro da prévia do Claude o download é bloqueado: avisa
+el('ch-aviso').hidden = !window.claude;
+
+// Carrega as fontes (arquivos na pasta fontes/) e desenha
+atualizarWhats();
+Promise.all([FONTES.nome, FONTES.topo].map(f => fetch(f).then(r => { if (!r.ok) throw r; return r.arrayBuffer(); })))
+  .then(([n, t]) => { fonteNome = opentype.parse(n); fonteTopo = opentype.parse(t); atualizar(); })
+  .catch(() => { el('ch-medidas').textContent = 'Não foi possível carregar as fontes. Confira se a pasta fontes/ está junto do index.html.'; });
+})();
+</script>
+
+</body></html>
